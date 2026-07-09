@@ -38,6 +38,10 @@ app.get('/api/health', (req: Request, res: Response) => {
   res.json({ status: 'OK', message: 'AI Trading Journal Server is healthy' });
 });
 
+app.get('/', (req: Request, res: Response) => {
+  res.send('Welcome to Aura Trading Journal API Server. Active and healthy!');
+});
+
 // Mounting API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/trades', tradeRoutes);
