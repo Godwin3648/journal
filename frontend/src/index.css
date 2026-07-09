@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-sans antialiased overflow-x-hidden;
+    background-color: #0B0C10;
+  }
+
+  /* Custom Scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #0B0C10;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #1F2833;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C5A059;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-gold hover:bg-gold-bright text-background font-semibold px-4 py-2 rounded-lg transition-all duration-300 transform hover:scale-[1.02] shadow-gold active:scale-[0.98] flex items-center justify-center gap-2;
+  }
+
+  .btn-outline {
+    @apply border border-gold text-gold hover:bg-gold hover:text-background font-semibold px-4 py-2 rounded-lg transition-all duration-300 flex items-center justify-center gap-2;
+  }
+
+  .btn-danger {
+    @apply bg-danger hover:bg-danger-light text-white font-semibold px-4 py-2 rounded-lg transition-all duration-300 flex items-center justify-center gap-2;
+  }
+
+  .card-premium {
+    @apply bg-surface border border-gray-800 rounded-xl p-6 shadow-lg hover:border-gold/30 transition-all duration-300;
+  }
+
+  .input-premium {
+    @apply w-full bg-[#121212] border border-gray-800 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-gold transition-all duration-200;
+  }
+
+  .label-premium {
+    @apply block text-sm font-medium text-text-secondary mb-1.5;
+  }
+}
+
+/* Glassmorphism effects */
+.glass {
+  background: rgba(31, 40, 51, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-gold {
+  background: rgba(197, 160, 89, 0.03);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(197, 160, 89, 0.15);
+}
+
+/* Smooth fade-in animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Neon glow for win/loss indicator dot */
+.glow-win {
+  box-shadow: 0 0 8px rgba(0, 230, 118, 0.6);
+}
+
+.glow-loss {
+  box-shadow: 0 0 8px rgba(255, 23, 68, 0.6);
+}

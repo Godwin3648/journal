@@ -1,0 +1,11 @@
+{
+  "name": "trading-journal-root",
+  "version": "1.0.0",
+  "description": "Root package runner for AI Trading Journal",
+  "scripts": {
+    "install:all": "npm.cmd install --prefix backend && npm.cmd install --prefix frontend --legacy-peer-deps",
+    "dev:backend": "npm.cmd run dev --prefix backend",
+    "dev:frontend": "npm.cmd run dev --prefix frontend",
+    "dev": "npx.cmd concurrently -n \"BACKEND,FRONTEND\" -c \"yellow,cyan\" \"npm.cmd run dev:backend\" \"npm.cmd run dev:frontend\""
+  }
+}
